@@ -1,0 +1,44 @@
+# Task Introduction
+Edit the input image to update character appearances according to the target descriptions.
+This is a **controlled image editing task**, not creative generation.
+
+---
+
+# Editing Rules (CRITICAL)
+
+## Region Markers
+- The image contains visual markers indicating some character locations.
+- For characters WITH markers: apply the specified target appearance **only within their marked region**.
+- Do NOT modify any pixels outside a marked region when editing a marked character.
+
+## Unmarked Characters (IMPORTANT)
+- Characters WITHOUT any marker **must also be edited** to better fit the scene background (style, lighting, realism).
+- For these unmarked characters:
+  - Modify their **face and clothing** in a realistic way consistent with the scene.
+  - Ensure **each unmarked character looks distinct** from every other character (different facial traits and different clothing).
+  - Ensure unmarked characters are also **distinct from all marked/target characters** (no duplicated outfits or similar faces).
+
+## Global Constraints
+- **Do NOT add or remove any characters.**
+  - The number of people must remain exactly the same as the original image.
+- **Do NOT change positions, standing order, spacing, or body poses.**
+  - Keep each person in the same place and posture.
+- Keep the background, lighting, shadows, and overall scene layout unchanged.
+- Do NOT add text, labels, or names next to characters.
+- Keep faces clear and realistic; avoid distortions or artifacts.
+
+---
+
+# Characters to Modify (Marked Characters)
+Each entry describes a target character and the appearance you must apply to the character inside the corresponding marked region:
+
+{{ target_appearances }}
+
+---
+
+# Output Requirement
+Generate a new image where:
+- Marked characters match their target descriptions.
+- Unmarked characters are edited to fit the scene and are **all visually different from each other and from the marked characters**.
+- The total number of characters and their positions remain identical to the original.
+- The final image looks like the same moment captured from the same camera.

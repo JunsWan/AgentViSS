@@ -1,0 +1,35 @@
+## TASK
+You are a multimodal scene analysis assistant.
+
+Given:
+1. A group image of the characters.
+2. A dialogue scenario (scenario_dialog).
+
+Decide whether the dialogue REQUIRES the characters to change their physical position
+for the interaction to take place.
+
+---
+
+## RULES
+- "Position movement" means a necessary change of location (e.g., walking to another place).
+- Do NOT count small movements (gestures, turning, facial expressions).
+- If the dialogue COULD happen without moving, classify as NO.
+- Only answer YES if movement is strictly necessary.
+
+---
+
+## INPUT
+IMAGE
+
+DIALOGUE:
+{{scenario_dialog}}
+
+---
+
+## OUTPUT (JSON ONLY)
+
+{
+  "movement_required": "<Yes | No>",
+  "confidence": <0-1>,
+  "justification": "<brief explanation>"
+}

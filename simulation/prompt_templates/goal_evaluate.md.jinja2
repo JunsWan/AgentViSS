@@ -1,0 +1,43 @@
+# Task Introduction
+Given a complete dialogue and each character's social goal, determine whether each character achieved their goal.
+
+# Definition
+Achieve:
+- The dialogue provides clear evidence that the character’s intended social/informational outcome was reached.
+- The outcome is observable from the conversation (explicitly stated or strongly implied by participants’ commitments/actions).
+
+Partial Achieve:
+- The dialogue shows meaningful progress toward the goal, but the outcome is not fully reached.
+- Evidence is mixed, conditional, or incomplete (e.g., the other party does not clearly agree/comply, or the topic shifts before closure).
+
+Not Achieve:
+- The dialogue provides no credible evidence the goal was reached, or evidence suggests the opposite happened.
+- The goal is blocked, rejected, ignored, contradicted, or the conversation ends without sufficient progress.
+
+Scoring rules:
+- Use ONLY the provided dialogue as evidence. Do NOT assume off-screen actions or unstated facts.
+- If evidence is weak/ambiguous, choose Partial Achieve or Not Achieve with lower confidence.
+- A character may achieve their goal even if they speak little, if others’ responses clearly indicate the outcome.
+
+# Information
+- Scenario background: {{ background }}
+- Scenario description: {{ description }}
+- Dialogue cahracters: {{ characters }}
+- Full dialogue: {{ dialog_history }}
+- Character goals: **{{ goals }}**
+
+# Output Formate
+Return ONLY a valid JSON object. No markdown, no extra text.
+
+[
+  {%- for c in characters %}
+  {
+    "character": "{{ c }}",
+    "goal": {{ goals[c] | tojson if goals is mapping and (c in goals) else '""' }},
+    "status": "Achieve|Partial Achieve|Not Achieve",
+    "confidence": 0.0,
+    "concise_evidence": "Include turn references + short quotes (<= 25 words each)."
+  }{{ "," if not loop.last else "" }}
+  {%- endfor %}
+]
+

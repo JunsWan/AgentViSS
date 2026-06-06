@@ -1,0 +1,44 @@
+# Task Introduction
+You are very good at reading movie or TV scripts and identifying natural sub-scenarios within a scene.
+Your task is to segment the following **scene** into multiple **scenarios** according to significant changes in dialogue content, characters, or conversational focus.
+
+When segmenting:
+- You must **not delete, modify, or paraphrase** any part of the dialogue.
+- You may only **divide** the scene text into sub-scenarios where a clear shift in conversation topic, characters, or emotional tone occurs.
+- Each scenario should preserve the **original dialogue order and integrity**.
+
+# Scene
+{{ scene }}
+
+# Required Analysis
+- background_info: A concise summary describing the overall background or setting of the scene.
+- character_info: A list or dictionary showing all characters appearing in the scene and their speaking counts.
+- dialog: The complete raw dialogue of the full scene, **kept in its original structured form** as a list of objects, where each item has:
+  ```json
+  [{
+    "character": "CharacterName",
+    "content": "Exact original line"
+  },--]
+Do not modify, merge, or reformat this dialog structure.
+
+# Output Format
+Return the final result in **valid JSON**, following this structure:
+
+[
+  {
+    "scenario": 1,
+    "description": "Brief summary of what happens or is discussed in this sub-scenario.",
+    "characters": ["character1", "character2"],
+    "dialog": "The exact original dialogue belonging to this scenario."
+  },
+  {
+    "scenario": 2,
+    "description": "...",
+    "characters": ["..."],
+    "dialog": "..."
+  }
+]
+
+# Notes
+- Keep the numbering of scenarios sequential starting from 1.
+- The output must be **pure JSON** without any extra explanations or markdown.

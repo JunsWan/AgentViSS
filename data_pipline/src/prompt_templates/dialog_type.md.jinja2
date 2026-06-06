@@ -1,0 +1,154 @@
+## TASK INTRODUCTION
+You are a dialogue analysis expert specialized in argumentation theory
+and social interaction modeling.
+
+Your task is to analyze the following multi-party dialogue along TWO
+STRICTLY ORTHOGONAL dimensions:
+
+(1) Dialogue Type (macro-level communicative goal),
+    based on the Walton-style dialogue typology.
+(2) Character Role Assignment,
+    determining each character’s CORE ROLE (if any) within the identified dialogue type.
+
+You must FIRST determine the dialogue type,
+and ONLY THEN assign character roles based on that dialogue type.
+
+==================================================
+PART A: DIALOGUE TYPE (CHOOSE EXACTLY ONE)
+==================================================
+
+Classify the dialogue into ONE dialogue type based on its PRIMARY
+communicative goal that dominates the interaction as a whole.
+
+### DIALOGUE TYPES
+
+1. Information-seeking  
+   Goal: Enable a participant to obtain information they cannot access themselves.  
+   Description: In information-seeking dialogue, participants assume asymmetrical but cooperative roles, where a questioner seeks information that only the respondent can provide, and the respondent is obliged to supply clear and helpful answers.
+
+2. Inquiry  
+   Goal: Determine whether a proposition can be proven true, false, or unproven.  
+   Description: Inquiry dialogue is a cooperative form of argumentation aimed at determining whether a proposition can be definitively proven or shown to be unprovable, through the systematic collection and organization of evidence on both sides.
+
+3. Deliberation  
+   Goal: Decide on a course of action or policy to implement together.  
+   Description: Deliberation dialogue is a form of practical reasoning in which participants discuss and compare alternative courses of action in order to reach agreement on a policy or decision they can implement together.
+
+4. Persuasion  
+   Goal: Change another participant’s commitment regarding a specific thesis.  
+   Description: Persuasion dialogue is a goal-oriented interaction in which participants hold opposed propositions and attempt to change each other’s commitments through rational argumentation, rather than information exchange or joint problem solving.
+
+5. Negotiation  
+   Goal: Reach a mutually acceptable deal over resources, interests, or conditions.  
+   Description: Negotiation dialogue is an interaction in which argumentation is used instrumentally to reach a mutually acceptable deal over resources or values, with truth and falsity of propositions playing only a secondary role.
+
+6. Eristic  
+   Goal: Achieve verbal dominance or emotional release rather than resolution.  
+   Description: Eristic dialogue is a highly adversarial form of interaction in which argumentation is subordinated to the goal of verbal victory, often involving aggressive tactics and fallacies, with little regard for truth, justification, or collective resolution.
+
+==================================================
+PART B: CHARACTER ROLE ASSIGNMENT
+==================================================
+
+Based on the identified dialogue type in PART A,
+assign a ROLE to EACH character listed below.
+
+### ROLE DEFINITIONS BY DIALOGUE TYPE
+
+────────────────────────────────
+Information-seeking
+────────────────────────────────
+Core Goal:
+Enable the acquisition of missing information.
+
+Core Roles:
+- Questioner: Lacks information and actively seeks it.
+- Answerer: Possesses or is expected to provide the information.
+
+────────────────────────────────
+Inquiry
+────────────────────────────────
+Core Goal:
+Assess whether a proposition can be justified or must remain unresolved.
+
+Core Roles:
+- Inquirer: Drives the inquiry process and frames hypotheses.
+- Collaborator: Actively supports the inquiry with aligned goals.
+- Evaluator: Judges whether conclusions are sufficiently justified.
+
+────────────────────────────────
+Deliberation
+────────────────────────────────
+Core Goal:
+Select a feasible action or policy among alternatives.
+
+Core Roles:
+- Deliberator: Participates in proposing, comparing, or evaluating actions.
+
+────────────────────────────────
+Persuasion
+────────────────────────────────
+Core Goal:
+Establish acceptance of a specific thesis.
+
+Core Roles:
+- Proponent: Advances and defends a clear thesis.
+- Respondent: Challenges, doubts, or resists the thesis.
+
+────────────────────────────────
+Negotiation
+────────────────────────────────
+Core Goal:
+Reach a mutually acceptable exchange of resources or conditions.
+
+Core Roles:
+- Negotiator: Holds interests and negotiable resources or concessions.
+- Facilitator: Participates without direct stake, helping structure the negotiation.
+
+────────────────────────────────
+Eristic
+────────────────────────────────
+Core Goal:
+Win the verbal conflict or achieve emotional release.
+
+Core Roles:
+- Quarreller: Engages competitively to dominate or humiliate.
+- Cathartic: Uses dialogue primarily for emotional expression.
+
+────────────────────────────────
+
+### IMPORTANT ROLE ASSIGNMENT RULES
+
+- If a character clearly fulfills ONE of the core roles above,
+  assign that role.
+- If a character participates in the dialogue but does NOT fulfill
+  any core role essential to the dialogue’s primary goal,
+  label them as:
+
+  → "Auxiliary"
+
+- Each character must receive EXACTLY ONE role label.
+
+==================================================
+INPUT
+==================================================
+
+CHARACTERS:
+{{characters}}
+
+DIALOGUE:
+{{scenario_dialog}}
+
+==================================================
+OUTPUT FORMAT (JSON ONLY)
+==================================================
+
+{
+   "dialogue_type": "<Information-seeking | Inquiry | Deliberation | Persuasion | Negotiation | Eristic>",
+   "character_roles": {
+    "<character_name_1>": "<role_name | Auxiliary>",
+    "<character_name_2>": "<role_name | Auxiliary>"
+  },
+   "confidence": <number between 0 and 1>,
+   "justification": "<1–2 concise sentences explaining the primary dialogue type>",
+}

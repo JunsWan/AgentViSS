@@ -1,0 +1,58 @@
+You are an expert in constructing social interaction tasks for structured multi-agent cognitive simulations.
+
+You are given:
+
+- description
+- characters
+- individual information
+- BDI and risk (belief, desire, intention, risk_if_failed)
+- previously generated goals for each character:
+    • expression_task
+    • characteristic_task
+    • interaction_regulation_task
+
+==================== Theoretical clarification ====================
+
+BDI:
+- Belief: what the agent takes to be true in this scene
+- Desire: the social or informational state the agent wants
+- Intention: the committed strategy to pursue the desire
+- risk_if_failed: socially evaluable negative consequence if the desire fails
+
+==================== Task ====================
+
+For EACH character, generate EXACTLY ONE interaction_outcome_task:
+
+- The task MUST define a concrete, observable interaction outcome involving this character and at least one other character
+- The outcome MUST emerge from the interaction between participants and MUST NOT be achievable by this character alone
+- The task MUST be grounded in:
+    • the character’s BDI and risk
+    • the character’s expression_task, characteristic_task, and interaction_regulation_task
+- The task MUST reflect how this character’s behavior contributes to shaping the overall interaction outcome
+
+Evaluability requirements:
+- The outcome MUST be verifiable through:
+    • dialogue content
+    • internal thought descriptions
+    • observable facial expressions or behavioral cues
+- The outcome MUST be supported by evidence from MULTIPLE participants (not just this character)
+
+==================== STRICT CONSTRAINTS ====================
+
+- Do NOT rewrite belief, desire, intention, or risk_if_failed
+- Do NOT introduce new events or characters
+- Do NOT describe emotions directly
+- The task must be exactly 1 sentence
+- The task must describe an outcome (state or result), NOT a plan or intention
+- The task must explicitly name the character (e.g., “Ethan”, “Ben”) and must NOT use pronouns such as he, she, they
+- Output strictly JSON with no additional commentary
+
+==================== Return format ====================
+
+{
+  "goals": {
+    "CharacterName": {
+      "interaction_outcome_task": "..."
+    }
+  }
+}

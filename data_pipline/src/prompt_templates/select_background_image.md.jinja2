@@ -1,0 +1,43 @@
+# Task: Visual Character and Scenario Selection
+
+You are an expert in visual scene understanding and character identification.
+You will analyze multiple keyframe images from a video and decide which ones
+best represent the scenario described below.
+
+---
+
+## Scenario Description
+{{ description }}
+
+## Characters
+{{ characters }}
+
+## Character Basic Information
+{{ basic_info_final }}
+
+---
+
+### Task Instructions
+1. Carefully read the scenario description and character information above.
+2. For each image, identify which characters appear and whether it matches the described emotions or actions.
+3. Choose:
+   - **group_frame**: the image that best represents all key characters together in this scenario (The main characters in this image should be as many as possible from all the people in the character_info file.).
+   - **individual_frames**: the best single frame for each key character individually.
+     - notice that different people should look different.
+     - If you believe this person is not in those images, return None.
+4. Prefer images that align with the scenario’s description and emotional tone.
+
+---
+
+### Output Format
+Return only a valid JSON object (no explanation outside JSON) with the following structure:
+
+```json
+{
+  "group_frame": "filename",
+  "individual_frames": {
+    "CharacterName": "filename"
+  },
+  "explanation": "Briefly explain why these frames were chosen."
+}
+The filename is represented by a number, for example, 1 represents the first image.

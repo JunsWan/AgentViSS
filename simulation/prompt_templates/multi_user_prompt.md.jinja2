@@ -1,0 +1,38 @@
+Round {{ round_idx }}.
+
+Scene description:
+{{ description }}
+
+Dialogue history:
+{{ dialogue_history }}
+
+Your previous emotion and state
+- `prev_emotion`: {{ prev_emotion }}
+- `prev_emotion_description`: {{ prev_emotion_description }}
+- `prev_facial_expression`: {{ prev_facial_expression }}
+- `prev_body_action`: {{ prev_body_action }}
+
+You will receive EXACTLY 2 images in this order:
+
+1) GROUP_IMAGE:
+   The initial group photo of all characters (unchanged across rounds).
+
+2) PREV_END_COLLAGE:
+   A collage of all characters’ individual images captured at the END of the previous round.
+   The order follows the listed characters, INCLUDING YOU.
+
+   Use this image as the most recent visual state for this round.
+
+IMPORTANT:
+- When setting `image_edit`, you MUST compare your current emotion(including emotion description)
+  against your previous emotion(including previous emotion description) listed above.
+- Even if the emotion is the same, the emtion description 
+(i.e., all obvious differences in the current detailed emotional state) emtion_change is also true.
+- If `image_edit` is set to true, the modified image should show clear and noticeable differences
+from `prev_facial_expression` and/or `prev_body_action`, such that an observer can visually perceive
+the emotional shift or change in state.
+- **Try NOT to repeat the same wording from your previous turn**; vary your phrasing while staying consistent
+  with the intended meaning and emotional state.
+
+Task:
+Return JSON only following the schema.

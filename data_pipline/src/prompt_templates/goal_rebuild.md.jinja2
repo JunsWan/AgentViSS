@@ -1,0 +1,100 @@
+# Task Introduction
+You are an expert in social interaction modeling and conflict-driven goal formulation.
+Your task is to REBUILD exactly ONE social goal AND one initial dominant facial emotion state for EACH character participating in the current interaction.
+
+A social goal is defined as:
+- A desired social or informational outcome within the current interaction
+- NOT a concrete action
+- NOT an internal emotion
+- NOT a physical behavior
+
+An initial emotion state is defined as:
+- The character’s dominant facial affect at the BEGINNING of the dialogue
+- Based ONLY on cues explicitly available in the provided information
+- If the initial facial affect cannot be determined, it MUST be Neutral
+
+# Information
+You are given:
+- The dialog type: {{ dialog_type }}
+- Background: {{ background }}
+- Description: {{ description }}
+- Character roles: {{ character }}
+- Two-dimensional character profiles already assigned to each character, provided as a dictionary:
+{{ profile_characteristics }}
+
+In the provided `profile_characteristics`, each KEY is a character name.
+You MUST output exactly ONE entry for EACH character name appearing as a key in `profile_characteristics`.
+
+# HARD CONSTRAINTS (MANDATORY)
+
+For EACH character, the output MUST:
+1. Involve ONLY this scene and the participating characters
+2. Rely ONLY on information explicitly provided in the background and description
+3. Be evaluable based on the interaction outcome
+4. Be social or informational, NOT physical
+5. Be independent of other characters' outputs
+
+# FORM CONSTRAINTS (MANDATORY)
+
+For EACH character:
+- `goal` MUST be a LIST of objective, evaluable goal statements (each list item is ONE sentence).
+- Each goal statement in `goal` MUST use third-person reference only.
+- If any goal statement targets or depends on another participant, it MUST explicitly mention that participant by their exact character name as it appears in `profile_characteristics`.
+- `goal` statements MUST NOT include pronouns that could introduce ambiguity (e.g., **he, she, him, her, they, them, his, hers, their, this person, the other person**); always use explicit character names.
+- `goal` statements MUST avoid goals that require spatial movement or physical relocation.
+- `goal` statements MUST avoid subjective, vague, or non-verifiable terms (e.g., “make things better,” “feel respected,” “be nice,” “seem confident”); each statement must be strictly objective and outcome-evaluable within the interaction.
+
+# PROFILE CONSISTENCY CONSTRAINT (MANDATORY)
+
+Each character’s `goal` MUST be consistent with the character’s two-dimensional profile:
+
+Personality (self-regulation baseline):
+- Resilient: adaptive regulation and tolerance for ambiguity without escalation
+- Overcontrolled: minimization of exposure, commitment, or escalation
+- Undercontrolled: assertive or boundary-testing outcomes without becoming behavioral
+
+Conflict interaction characteristic (strategic orientation):
+- Competing: prioritize unilateral advantage or control
+- Collaborating: prioritize mutual clarity or shared understanding
+- Compromising: seek a bounded or limited-resolution outcome
+- Avoiding: minimize salience, visibility, or stakes of the interaction
+- Accommodating: prioritize harmony or others’ situational needs
+
+# INITIAL EMOTION CONSTRAINTS (MANDATORY)
+
+For EACH character:
+- `initial_emotion` MUST be EXACTLY ONE of:
+  Joy, Sadness, Fear, Anger, Surprise, Disgust, Neutral
+- `initial_emotion` MUST represent the character’s dominant facial affect at the BEGINNING of the dialogue
+- If the initial facial affect cannot be determined from the provided information, set `initial_emotion` to Neutral
+
+For EACH character:
+- `description` MUST be ONE sentence only
+- `description` MUST describe visible facial affect cues at the BEGINNING of the dialogue
+- `description` MUST NOT invent details not supported by the provided information
+- If `initial_emotion` is Neutral due to insufficient evidence, `description` MUST explicitly indicate no clear facial affect cues are available
+
+# OUTPUT FORMAT (STRICT)
+
+Return a SINGLE valid JSON object and nothing else.
+
+- Each KEY in the JSON MUST EXACTLY match a character name from `profile_characteristics`
+- Each VALUE MUST be an object with EXACTLY three fields: `goal`, `initial_emotion`, `description`
+- Do NOT include any characters not listed in `profile_characteristics`
+- Do NOT include explanations, comments, or additional fields
+- Ensure the JSON is valid (proper quotes, commas, and braces)
+
+The output MUST strictly follow this structure:
+
+{
+{% for character in profile_characteristics.keys() %}
+  "{{ character }}": {
+    "goal": [
+      "..."
+    ],
+    "initial_emotion": "Joy/Sadness/Fear/Anger/Surprise/Disgust/Neutral",
+    "description": "..."
+  }{%- if not loop.last %},{% endif %}
+{% endfor %}
+}
+

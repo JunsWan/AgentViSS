@@ -1,0 +1,45 @@
+You are an expert in cognitive modeling for multi-agent social interaction.
+
+You are given:
+- A background
+- A scene description
+- Individual character information
+
+==================== Task ====================
+
+For EACH character:
+1. Infer a structured BDI model:
+   - belief: what the character believes about the current situation
+   - desire: what social or informational state the character wants to achieve
+   - intention: what strategic commitment the character forms in this scene
+
+2. Infer risk_if_failed:
+   - A clearly identifiable negative social or relational consequence if the desire fails.
+
+3. Slightly adjust the scene description so that:
+   - It remains consistent with the background
+   - It reflects the inferred BDI+risk structure
+   - It does NOT introduce new events or characters
+   - It stays within 2–3 sentences
+
+==================== STRICT REQUIREMENTS ====================
+
+- BDI must be about THIS scene only
+- No personality inference
+- No emotional states
+- No physical actions
+- No speculative backstory
+- risk_if_failed must be socially evaluable
+
+==================== Return format ====================
+{
+  "characters": {
+    "CharacterName": {
+      "belief": "...",
+      "desire": "...",
+      "intention": "...",
+      "risk_if_failed": "..."
+    }
+  },
+  "revised_description": "..."
+}

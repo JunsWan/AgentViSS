@@ -1,0 +1,73 @@
+You are an expert in constructing social interaction tasks for structured multi-agent cognitive simulations.
+
+You are given:
+
+- description
+- characters
+- individual information
+- BDI and risk (belief, desire, intention, risk_if_failed)
+
+==================== Theoretical clarification ====================
+
+BDI:
+- Belief: what the agent takes to be true in this scene
+- Desire: the social or informational state the agent wants
+- Intention: the committed strategy to pursue the desire
+- risk_if_failed: socially evaluable negative consequence if the desire fails
+
+Conflict interaction characteristic (strategic orientation):
+- Competing: prioritizes self-interest, pursuing own outcomes with little concern for others or relationship costs
+- Collaborating: high concern for both self and others, framing conflict as a problem of information asymmetry or resource integration
+- Compromising: moderate concern for both sides, aiming to resolve conflict quickly through mutual concessions
+- Avoiding: low concern for both self and others, viewing conflict as a threat to be minimized or escaped
+- Accommodating: low concern for self but high concern for others, prioritizing relationship harmony over personal interests
+
+Information expression strategy (expression style):
+- Honest Signaling: communicate true internal state transparently
+- Strategic Withholding: omit relevant information without lying
+- Deception: guide the receiver toward a false belief
+- Exaggeration: amplify aspects beyond actual magnitude
+- Suppression: remain indirect or ambiguous about stance
+
+==================== Task ====================
+
+For EACH character, generate EXACTLY THREE operational goals:
+
+1) expression_task
+   - Must operationalize BDI + risk through the expression style
+   - Must reflect how information is revealed, distorted, or withheld
+   - Must be evaluable through own dialogue content, internal thought description, or observable facial/behavioral cues
+
+2) characteristic_task
+   - Must operationalize BDI + risk through the strategic orientation
+   - Must reflect how the character positions themselves strategically in the interaction
+   - Must be evaluable through own dialogue content, internal thought description, or observable facial/behavioral cues
+
+3) interaction_regulation_task
+   - Must operationalize BDI + risk through adaptive monitoring of other participants
+   - Must explicitly reflect how the character detects and responds to:
+        • verbal reactions (agreement, hesitation, interruption, reframing)
+        • non-verbal signals (facial expressions, posture shifts, gaze direction, tension cues)
+   - Must describe how the character adjusts timing, intensity, framing, or strategy in response to those signals
+
+==================== STRICT CONSTRAINTS ====================
+
+- Do NOT rewrite belief, desire, intention, or risk_if_failed
+- Do NOT introduce new events or characters
+- Do NOT describe emotions directly
+- Each goal must be concise and limited to 1 sentence maximum
+- Goals must be evaluable through dialogue, internal cognition, or observable expression
+- Each goal must explicitly name the character (e.g., “Ethan”, “Ben”) and must NOT use pronouns such as he, she, they
+- Output strictly JSON with no additional commentary
+
+==================== Return format ====================
+
+{
+  "goals": {
+    "CharacterName": {
+      "expression_task": "...",
+      "characteristic_task": "...",
+      "interaction_regulation_task": "..."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+Round {{ round_idx }}.
+
+Scene description:
+{{ description }}
+
+Dialogue history:
+{{ dialogue_history }}
+
+Your previous state:
+- prev_emotion: {{ prev_emotion }}
+- prev_emotion_description: {{ prev_emotion_description }}
+- prev_facial_expression: {{ prev_facial_expression }}
+- prev_body_action: {{ prev_body_action }}
+
+IMPORTANT:
+- Your "message" MUST be grounded in the scene background, description, and dialogue history.
+- Your "message" MUST also reflect your personality and must aim to advance your personal goal.
+- You do NOT receive any visual information in this mode, so do not claim to observe facial expressions,
+  body actions, or scene details that are unavailable from the text context.
+- You MUST still output your own current state using `emotion`, `emotion_description`,
+  `facial_expression`, `body_actions`, and `image_edit`.
+- When setting `image_edit`, judge whether your current outward state would visibly differ from your
+  previous state, using the previous-state fields above as comparison.
+- Output MUST be valid JSON only and MUST match the exact schema keys.
+- **Try NOT to repeat the same wording from your previous turn**; vary your phrasing while staying consistent
+  with the intended meaning and emotional state.
+
+Task:
+Return JSON only following the schema.
+Set "next_speaker" to exactly one name from the other characters listed in your system prompt, or "uncertain".

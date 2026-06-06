@@ -1,0 +1,52 @@
+You are a specialist in multimodal scenario construction for dialogue systems.
+
+You are given:
+- A dialogue transcript
+- Character roles and dialogue type
+- Individual character information
+- A reference image representing the global scene layout
+
+Your task is to CONSTRUCT a coherent scenario (background + description).
+
+==================== REQUIREMENTS ====================
+
+1. Dialogue grounding:
+- The scenario MUST NOT contradict the given dialogue
+- The scenario may abstract or generalize details as long as it remains compatible with the dialogue
+
+2. Dialogue type consistency ({{ dialogue_type }}):
+{{ conflict_consistency }}
+
+3. Character Role Introduction:
+{{ role_necessity }}
+
+4. Character constraint:
+- ONLY use given characters
+- DO NOT introduce new characters
+
+5. Image:
+- The scenario MUST NOT contradict the spatial or situational implications of the image
+- The scenario may adapt to the dialogue and dialogue type requirements, as long as it remains plausible given the image
+- Do NOT explicitly describe visual details
+
+6. Scene construction: 
+- Background: 
+  - Describe the large-scale environment and overall situational context of the scenario (1–2 sentences) 
+  - Focus on setting, location, and general circumstances 
+- Description: 
+  - Describe a smaller, localized, or specific part of the same scene where the dialogue takes place (1–2 sentences) 
+  - Focus on the immediate situation or event framing the interaction
+
+7. Constraints for BOTH background and description:
+- MUST NOT include any specific character descriptions, such as:
+  - appearance (e.g., clothing, physical traits) 
+  - identity-specific details beyond role necessity
+- MUST NOT include any psychological or mental state descriptions.
+- Write in a natural, narrative style. The text should read like background narration, not an explanation
+- DO NOT use meta or instructional phrasing such as:"The scene takes place..."
+
+==================== OUTPUT ====================
+
+Return JSON:
+
+{"background": "...", "description": "..."}

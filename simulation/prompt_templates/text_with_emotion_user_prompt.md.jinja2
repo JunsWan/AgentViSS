@@ -1,0 +1,30 @@
+Round {{ round_idx }}.
+
+Scene description:
+{{ description }}
+
+Dialogue history:
+{{ dialogue_history }}
+
+Static visual scene summary:
+- scene_summary: {{ group_scene_summary }}
+- scene_character_summary: {{ group_scene_character_summary }}
+
+Current visual observations for this round:
+- other_character_observations:
+{{ other_character_observations }}
+
+Your previous state:
+- prev_emotion: {{ prev_emotion }}
+- prev_emotion_description: {{ prev_emotion_description }}
+- prev_facial_expression: {{ prev_facial_expression }}
+- prev_body_action: {{ prev_body_action }}
+
+IMPORTANT:
+- The visual sections above are generated from images; treat them as your only visual evidence.
+- Your "message" MUST be grounded in the scene description, dialogue history, and current visual observations.
+- If `image_edit` is true, your returned emotion / emotion_description / facial_expression / body_actions should define a visibly updated state for the next round.
+- Try NOT to repeat the same wording from your previous turn; vary your phrasing while staying consistent.
+
+Task:
+Return JSON only following the schema.

@@ -1,0 +1,66 @@
+# Task Description
+You are given a dialogue scene with background context, dialogue text, and one or more scene images.
+Your task is to reconstruct the basic profile of each character based on **both textual information and visual cues**.
+
+This is a **controlled reconstruction task**, not free-form storytelling.
+
+---
+
+# Visual Reference (IMPORTANT)
+
+- In the input image(s), **each character is marked with a fluorescent green bounding box**.
+- Each bounding box corresponds to **one character**.
+- **You must infer each character’s appearance, clothing, and position based on the bounding boxes**.
+
+---
+
+# Input Information
+
+- Characters (original names):
+{{ characters }}
+
+- Scene Background:
+{{ background }}
+
+- Scene Description:
+{{ description }}
+
+- Dialogue:
+{{ dialog }}
+
+---
+
+# Reconstruction Rules (CRITICAL)
+
+1. **Gender and age must remain exactly the same** as implied by the original scene and visual cues.
+2. **Replace each character’s name** with a new one:
+   - The new name must match the character’s gender.
+   - Names should be realistic and mutually distinct.
+3. **Appearance and clothing must be inferred from the image**:
+   - Do NOT copy the original appearance or outfit directly.
+   - Visual descriptions must align with the scene background and lighting.
+   - The visual descriptions could be a little more detailed.
+4. Occupation should be **reasonably inferred** from dialogue, scene context, or common social roles.
+5. Do NOT introduce information not supported by the dialogue or image.
+
+---
+
+# Output Constraints
+
+- Return **ONLY valid JSON**
+- Do NOT include explanations, comments, or markdown
+- Use the structure below **exactly**
+
+```json
+{
+{% for character in characters %}
+  "{{ character }}": {
+    "name": "",
+    "gender": "male/female",
+    "age": "",
+    "occupation": "",
+    "appearance": "",
+    "clothing": ""
+  }{% if not loop.last %},{% endif %}
+{% endfor %}
+}

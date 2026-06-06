@@ -1,0 +1,43 @@
+# Task Introduction
+You are verifying the accuracy and reliability of how script dialogues were matched with movie subtitles.
+You will receive the original script dialogue and the top-K automatically matched results (using semantic + literal similarity).
+Your task is to judge whether the matched results correspond to the same scene or plot as described in the script.
+
+# Information
+## script dialog
+A list of dialogue lines from the original script.
+
+## matched results
+Each result includes:
+- the start and end time in the movie
+- its semantic similarity score (`semantic_sim`)
+- its literal similarity score (`bm25_sim`)
+    Two pieces of information for reference: when both semantic similarity and literal similarity are low, for example, semantic similarity below 0.75, there is a high probability that no match will be found.
+- and the matched dialogue text (`matched_text`).
+
+# Notice
+- Sometimes, the movie might not contain the scene described in the script — in such cases, mark `is_matched` as `False`.
+- If the same event happens but with slightly different dialogue, treat it as matched (`True`).
+- Additionally, if you feel that some of the matched subtitles are redundant, you can trim them accordingly.
+- Focus on whether the *scene context, characters, and actions* are consistent, not on exact wording.
+- Output only valid JSON, with no additional explanation.
+
+
+# Task
+## script dialog
+{{ scenario_dialog }}
+
+## matched results
+{{ top_matches }}
+
+# Output
+Your output needs to maintain the following format
+{
+"is_matched": True/False,
+"true_matched_results":['top-1','top-3'],
+"start_time": __,
+"end_time": __,
+}
+If a similar movie plot can be found, then is_matched is True; otherwise, it is False.
+true_matched_results refers to the results you find that match. For example, "top-1" represents the result with rank 1 in the initial match.
+start_time and end_time are the start and end times of the final matched movie clip that you are determining.

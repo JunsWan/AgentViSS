@@ -1,0 +1,59 @@
+--------------------------------------------------
+SCENE DESCRIPTION:
+
+{{description}}
+
+--------------------------------------------------
+Each dialogue turn may include:
+- spoken dialogue
+- inner thoughts (private reasoning)
+- emotion_description
+
+DIALOGUE AND EMOTION EVIDENCE:
+{{dialogue_evidence}}
+
+--------------------------------------------------
+CHARACTERS AND GOALS:
+
+{{goals_block}}
+
+--------------------------------------------------
+EVALUATION TASK:
+
+For EACH character, evaluate whether EACH assigned goal is achieved.
+
+Use evidence from:
+- spoken dialogue
+- inner thoughts
+- emotion descriptions
+- observable reactions from other participants
+
+The scene description provides context but is NOT evidence of goal achievement.
+
+Follow the goal-specific evaluation rules defined earlier.
+
+--------------------------------------------------
+OUTPUT FORMAT:
+
+Return your judgment using EXACTLY this JSON schema:
+
+{
+  "<character_name>": {
+    "goals": {
+      "Goal 1 (interaction_regulation_task)": "<Achieved | Partially Achieved | Not Achieved>",
+      "Goal 2 (interaction_outcome_task)": "<Achieved | Partially Achieved | Not Achieved>"
+    }
+  }
+}
+
+--------------------------------------------------
+STRICT RULES:
+
+- You MUST include ALL characters listed above.
+- You must include ALL goals listed for each character.
+- Do NOT merge multiple goals into one judgment.
+- Do NOT add or remove characters.
+- Do NOT include any text outside valid JSON.
+- The output JSON MUST strictly follow the OUTPUT FORMAT schema.
+- Do NOT include any additional fields (e.g., "reasoning", "explanation", "steps", or any other keys not defined in the schema).
+- **A goal can be marked as "Achieved" ONLY if ALL required steps and components defined in its evaluation rule are fully satisfied; otherwise it MUST be marked as "Partially Achieved" or "Not Achieved".**
