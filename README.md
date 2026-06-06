@@ -1,6 +1,6 @@
 <div align="center">
 
-# AgentViSS
+<img src="assets/agentviss-title.svg" alt="AgentViSS" width="760">
 
 ### Can Agents Read the Room?
 
@@ -91,19 +91,7 @@ Generated datasets, raw media, model weights, API keys, service endpoints,
 simulation traces, judge outputs, and machine-specific caches are intentionally
 not included.
 
-## Pipeline
-
-```mermaid
-flowchart LR
-    A[Scripts / subtitles / videos] --> B[data_pipline]
-    B --> C[Grounded scenario assets]
-    C --> D[scenario_goal_build]
-    D --> E[BDI-Risk role tasks]
-    E --> F[simulation]
-    F --> G[Multi-turn traces]
-    G --> H[eval]
-    H --> I[Task completion scores]
-```
+## Code Components
 
 ### 1. Data Pipeline
 
